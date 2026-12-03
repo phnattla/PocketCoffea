@@ -345,6 +345,7 @@ def sf_ele_promptmva(params, events, year, key=''):
     This function computes the per-electron promptMVA id SF and returns the corresponding per-event SF, obtained by multiplying the per-electron SF in each event.
     Additionally, also the up and down variations of the SF are returned.
     '''
+    if year=="2025": year="2024"
     coll = params.lepton_scale_factors.electron_sf.collection
     ele_pt = events[coll].pt
     ele_eta = events[coll].eta
@@ -429,10 +430,11 @@ def sf_mu_promptmva(params, events, year, key=''):
             np.clip(mu_pt_flat, 0., 499.99), 
             "systdown")
 
-    elif year == "2024":
+    elif year == "2024" or year=="2025":
+        tempyear = "2024"
         # The SFs provided by the central POG are split in tightID SF
         # and num_promptMVA_denum_tightID SF --> we need to combine them
-        corr_params = params.lepton_scale_factors.muon_sf.promptMVA_jsons[year]
+        corr_params = params.lepton_scale_factors.muon_sf.promptMVA_jsons[tempyear]
         muon_correctionset = load_correction_set(corr_params['file'])
         sfmaps = [muon_correctionset[key] for key in corr_params["keys"]]
         sf, sfup, sfdown = [],[],[]
